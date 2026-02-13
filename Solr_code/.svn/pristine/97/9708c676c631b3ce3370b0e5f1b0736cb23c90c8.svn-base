@@ -1,0 +1,2 @@
+tomcat.home=/opt/apache/apache-tomcat-8.0.28
+tomcat.webapp.dir=/opt/apache/apache-tomcat-8.0.28/webapps

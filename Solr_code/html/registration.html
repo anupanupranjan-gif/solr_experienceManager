@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<title>Registration</title>
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<script src="assets/js/angular.min.js"></script>
+	<script src="assets/js/registration.js"></script>
+</head>
+<body>
+	<div ng-app="registrationApp">
+		<div ng-controller="registrationController">
+			<header>
+				<div class="logoContainer">
+					<a href=""><img src="assets/images/logo.png"></a>
+					<div class="mainHeading">
+						<h1>Analyze the Future<h1>
+					</div>
+				</div>
+				<div class="pageHeader">
+					<div>
+						<div class="headerContent">
+							<span class="headerLeftContent" href="">Home</span>
+							<span class="headerLeftContent" href="">Reports</span>
+							<span class="headerRightContent" href="">Log In</span>
+							<span class="headerRightContent" href="">Sign Up</span>
+						</div>
+					</div>
+				</div>
+			</header>
+			<div ng-show="errorMessageShow" class="alert alert-danger">
+				  <strong>Error!</strong> {{errorData}}
+			</div>
+			<div class="registrationBlock">
+				<div class="row">
+					<div class="col-sm-offset-1 col-sm-10 col-md-offset-1 col-md-10">
+						<ng-form name="registrationForm">
+							<div>
+								<div class="col-sm-12 col-md-6">
+									<div class="form-group" ng-class="{ 'has-error': (registrationForm.firstName.$touched &&  registrationForm.firstName.$invalid)||(submitted && registrationForm.firstName.$error.required)}">
+										<label>First name</label>
+										<input class="form-control" name="firstName" type="text" ng-model="user.firstName" required/>
+										<div class="help-block" ng-if="(registrationForm.firstName.$touched  && registrationForm.firstName.$error.required) || (submitted && registrationForm.firstName.$error.required)" >
+											<p ng-message="required" class="ng-scope">This field is required</p>
+										</div>
+									</div>
+									<div class="form-group" ng-class="{ 'has-error': (registrationForm.lastName.$touched &&  registrationForm.lastName.$invalid)||(submitted && registrationForm.lastName.$error.required)}">
+										<label>Last name</label>
+										<input class="form-control" name="lastName" type="text" ng-model="user.lastName" required/>
+										<div class="help-block" ng-if="(registrationForm.lastName.$touched  && registrationForm.lastName.$error.required) || (submitted && registrationForm.lastName.$error.required)" >
+											<p ng-message="required" class="ng-scope">This field is required</p>
+										</div>
+									</div>
+									<div class="form-group" ng-class="{ 'has-error': (registrationForm.userEmail.$touched &&  registrationForm.userEmail.$invalid)||(submitted && registrationForm.userEmail.$error.required)}">
+										<label>Email</label>
+										<input class="form-control" name="userEmail" type="email" ng-model="user.email" required/>
+										<div class="help-block" ng-if="(registrationForm.userEmail.$touched  && registrationForm.userEmail.$error.required) || (submitted && registrationForm.userEmail.$error.required)" >
+											<p ng-message="required" class="ng-scope">This field is required</p>
+										</div>
+										<div class="help-block" ng-if="registrationForm.userEmail.$touched  && registrationForm.userEmail.$error.email">
+											<p ng-message="required" class="ng-scope">This email is invalid</p>
+										</div>
+									</div>
+									<div class="form-group" ng-class="{ 'has-error': (registrationForm.userName.$touched &&  registrationForm.userName.$invalid)||(submitted && registrationForm.userName.$error.required)}">
+										<label>Username</label>
+										<input class="form-control" name="userName" type="text" ng-model="user.userName" required/>
+										<div class="help-block" ng-if="(registrationForm.userName.$touched  && registrationForm.userName.$error.required) || (submitted && registrationForm.userName.$error.required)" >
+											<p ng-message="required" class="ng-scope">This field is required</p>
+										</div>
+									</div>
+								</div>
+								<div class="col-sm-12 col-md-6">
+									<div class="form-group" ng-class="{ 'has-error': (registrationForm.userPassword.$touched &&  registrationForm.userPassword.$invalid)||(submitted && registrationForm.userPassword.$error.required)||passwordCheck}">
+										<label>Password</label>
+										<input class="form-control" name="userPassword" type="password" ng-model="user.password" ng-blur="passwordValueCheck();" required/>
+										<div class="help-block" ng-if="(registrationForm.userPassword.$touched  && registrationForm.userPassword.$error.required) || (submitted && registrationForm.userPassword.$error.required)" >
+											<p ng-message="required" class="ng-scope">This field is required</p>
+										</div>
+										<div class="help-block" ng-show="passwordCheck" >
+											<p ng-message="required" class="ng-scope">Password must contain at least 1 number, 1 special character and 1 alphabet</p>
+										</div>
+									</div>
+									<div class="form-group" ng-class="{ 'has-error': (registrationForm.confirmPassword.$touched &&  registrationForm.confirmPassword.$invalid)||(submitted && registrationForm.confirmPassword.$error.required)||(passwordMatch)}">
+										<label>Confirm Password</label>
+										<input class="form-control" name="confirmPassword" type="password" ng-model="user.confirmPassword" ng-blur="passwordMatchCheck();" required/>
+										<div class="help-block" ng-if="(registrationForm.confirmPassword.$touched  && registrationForm.confirmPassword.$error.required) || (submitted && registrationForm.confirmPassword.$error.required)" >
+											<p ng-message="required" class="ng-scope">This field is required</p>
+										</div>
+										<div class="help-block" ng-show="passwordMatch" >
+											<p ng-message="required" class="ng-scope">Passwords do not match!</p>
+										</div>
+									</div>
+									<div class="form-group" ng-class="{ 'has-error': (registrationForm.birthDate.$touched &&  registrationForm.birthDate.$invalid)||(submitted && registrationForm.birthDate.$error.required)}">
+										<label>Date of Birth</label>
+										<input class="form-control" name="birthDate" type="date" ng-model="user.birthDate" required/>
+										<div class="help-block" ng-if="(registrationForm.birthDate.$touched  && registrationForm.birthDate.$error.required) || (submitted && registrationForm.birthDate.$error.required)" >
+											<p ng-message="required" class="ng-scope">This field is required</p>
+										</div>
+									</div>
+									<div class="form-group">
+										<label>Phone Number</label>
+										<input class="form-control" name="telephoneNumber" type="text" ng-model="user.telephoneNumber"/>
+									</div>
+								</div>
+							</div>
+							<div>
+								<div class="col-md-12">
+									<div class="btn-group">
+										<button class="btn btn-primary" ng-disabled="!(registrationForm.$valid && !passwordCheck && !passwordMatch)" ng-click="registerUser(registrationForm.$valid); submitted=true">Create Account</button>
+										<button class="btn btn-default" ng-click="">Cancel</button>
+									</div>
+								</div>
+							</div>
+						</ng-form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

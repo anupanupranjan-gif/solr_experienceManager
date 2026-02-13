@@ -1,0 +1,13 @@
+package com.taistech.rules.handlers;
+
+import com.taistech.isolr.response.model.ResponseItem;
+
+public class DefaultHandler extends AbstractHandler {
+	@Override
+	public ResponseItem process(){
+		ResponseItem response = new ResponseItem();
+		response.put("WidgetConfig", this.getWidgetConfig());
+		System.out.println("Default handler"+response);
+		return response;
+	}
+}

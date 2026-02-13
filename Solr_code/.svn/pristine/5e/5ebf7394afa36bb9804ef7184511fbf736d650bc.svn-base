@@ -1,0 +1,1 @@
+<div> <!-- Nav tabs --> <reports-navigation></reports-navigation> <!-- Tab panes --> <div class="tab-content"> <div role="tabpanel" class="tab-pane active" id="reports"> <pie-chart graph-data="graphData" graph-options="graphOptions"></pie-chart> <render-table table-data="searchTermsCtrl.tableData"></render-table> </div> </div> </div>

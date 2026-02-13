@@ -1,0 +1,67 @@
+<div>
+  <!-- Nav tabs -->
+  <reports-navigation></reports-navigation>
+  <!-- Tab panes -->
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane" id="reports">
+    </div>
+    <div role="tabpanel" class="tab-pane active" id="revenue">
+      <form name="revenueForm" id="revenueForm" novalidate ng-submit="orderRevenueCtrl.submitData()">
+        <div class="row">
+          <date-range range="orderRevenueCtrl.params" options="orderRevenueCtrl.options"></date-range>
+          <div class="col-sm-4">
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button class="btn btn-primary submit-margin-top" type="submit">Submit</button>
+              <a class="btn btn-default reset-reports" ng-click="orderRevenueCtrl.resetData()">Reset</a>
+            </div>
+          </div>
+          <!--<div class="col-sm-3">
+            <div class="form-group">
+              <label>Type</label>
+              <input type="text" class="form-control" ng-model="productSummaryCtrl.request.type" required/>
+            </div>
+          </div>-->
+        </div>
+        <div class="btn-cont clearfix">
+        </div>
+      </form>
+      <div class="row">
+        <div class="col-sm-12">
+          <line-graph graph-data="graphData" graph-options="graphOptions"></line-graph>
+        </div>
+        <div class="col-sm-12">
+          <div class="jumbotron custom-jumbotron">
+            <div class="row">
+              <div class="col-sm-3">
+                <ul>
+                  <li ng-repeat="x in reportConstants" ng-click="orderRevenueCtrl.applyFilter(x)" ng-class="{active: x.filter === orderRevenueCtrl.params.filter}"><a href="">{{x.label}} <i class="fa fa-angle-double-right"></i></a></li>
+                </ul>
+              </div>
+              <div class="col-sm-9">
+                <div class="panel panel-default">
+                  <div class="panel-body">
+                    <div id="opt1">
+                      <h3 ng-show="!(selectedFilter && appliedFilters)" ng-click="orderRevenueCtrl.cellClickHandler('testing')"> ⟸ Please select a filter to continue</h3>
+                      <div ng-show="selectedFilter">
+                        <label ng-repeat="x in appliedFilters">{{x.label}} - {{x.value}} {{!$last ? '→' : ''}}</label>
+                      </div>
+                      <sun-burst ng-show="selectedFilter" graph-data="orderRevenueCtrl.sunBurstData" graph-options="orderRevenueCtrl.sunBurstOptions"></sun-burst>
+                      <render-table ng-if="orderRevenueCtrl.tableData !== null" table-data="orderRevenueCtrl.tableData" table-options="orderRevenueCtrl.tableOptions"></render-table>
+                      <product-detail ng-if="orderRevenueCtrl.tableData === null && orderRevenueCtrl.productData !== null" product-data="orderRevenueCtrl.productData"></product-detail>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div role="tabpanel" class="tab-pane" id="session">...</div>
+    <div role="tabpanel" class="tab-pane" id="summary">...</div>
+    <div role="tabpanel" class="tab-pane" id="report1">...</div>
+    <div role="tabpanel" class="tab-pane" id="report2">...</div>
+  </div>
+
+</div>

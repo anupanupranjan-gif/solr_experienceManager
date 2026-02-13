@@ -1,0 +1,89 @@
+<h2>Update Widget</h2>
+<div class="row">
+  <div class="col-md-8">
+    <form novalidate ng-submit="updateWidgetCtrl.updateWidget()">
+      <div class="form-group">
+        <label>Widget Title</label>
+        <input type="text" class="form-control" ng-model="updateWidgetCtrl.currentWidget.title"/>
+      </div>
+      <div class="form-group">
+        <label>Widget Description</label>
+        <input type="text" class="form-control" ng-model="updateWidgetCtrl.currentWidget.description"/>
+      </div>
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="text" class="form-control" data-parsley-trigger="change" data-ng-date-model="updateWidgetCtrl.currentWidget.startDate" data-ng-datepicker data-ng-date-options="updateWidgetCtrl.dateOptions" placeholder="Start Date"/>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label>End Date</label>
+            <input type="text" class="form-control"  data-parsley-trigger="change" data-ng-date-model="updateWidgetCtrl.currentWidget.endDate" data-ng-datepicker data-ng-date-options="updateWidgetCtrl.dateOptions" placeholder="End Date"/>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Widget Type</label>
+        <div>{{updateWidgetCtrl.currentWidget.widgetType.name}}</div>
+      </div>
+
+      <div class="form-group">
+        <label>Number of Items</label>
+        <input type="text" class="form-control" ng-model="updateWidgetCtrl.currentWidget.numOfItems"/>
+      </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <label>All Rules</label>
+            <ul class="rules all-rules clearfix" ng-model="updateWidgetCtrl.remainingRules" ui-sortable="sortableOptions" app-column="none">
+              <li class="rule" data-id="{{rule.ruleId}}" ng-repeat="rule in updateWidgetCtrl.remainingRules track by $index "><!--<i class="fa fa-bars"></i>-->{{rule.ruleName}} <i class="fa fa-times"></i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label>Contains</label>
+            <ul class="rules inclusions" ng-model="updateWidgetCtrl.inclusions" ui-sortable="sortableOptions" app-column="inclusion">
+              <li class="rule" data-id="{{rule.ruleId}}" ng-repeat="rule in updateWidgetCtrl.inclusions | orderBy:'index' track by $index"><!--<i class="fa fa-bars"></i>-->{{rule.ruleName}} <i class="fa fa-times" ng-click="updateWidgetCtrl.resetRule(rule)"></i></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label>Do Not Contains</label>
+            <ul class="rules exclusions" ng-model="updateWidgetCtrl.exclusions" ui-sortable="sortableOptions" app-column="exclusion">
+              <li class="rule" data-id="{{rule.ruleId}}" ng-repeat="rule in updateWidgetCtrl.exclusions | orderBy:'index' track by $index"><!--<i class="fa fa-bars"></i>-->{{rule.ruleName}} <i class="fa fa-times" ng-click="updateWidgetCtrl.resetRule(rule)"></i></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label>Starts With</label>
+            <ul class="rules boost-rules" ng-model="updateWidgetCtrl.boostRules" ui-sortable="sortableOptions" app-column="boost">
+              <li class="rule" data-id="{{rule.ruleId}}" ng-repeat="rule in updateWidgetCtrl.boostRules | orderBy:'index' track by $index"><!--<i class="fa fa-bars"></i>-->{{rule.ruleName}} <i class="fa fa-times" ng-click="updateWidgetCtrl.resetRule(rule)"></i></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label>Ends With</label>
+            <ul class="rules burry-rules" ng-model="updateWidgetCtrl.buryRules" ui-sortable="sortableOptions" app-column="bury">
+              <li class="rule" data-id="{{rule.ruleId}}" ng-repeat="rule in updateWidgetCtrl.buryRules | orderBy:'index' track by $index"><!--<i class="fa fa-bars"></i>-->{{rule.ruleName}} <i class="fa fa-times" ng-click="updateWidgetCtrl.resetRule(rule)"></i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="btn-cont">
+        <a class="btn btn-default float-left" href="#/widgets">Cancel</a>
+        <button ng-if="mode==='update'" class="btn btn-primary float-right" type="submit">Update Widget</button>
+        <button ng-if="mode==='create'" class="btn btn-primary float-right" type="submit">Create Widget</button>
+      </div>
+    </form>
+
+  </div>
+  <div class="col-md-4"></div>
+</div>

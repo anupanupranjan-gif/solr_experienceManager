@@ -1,0 +1,35 @@
+<div>
+  <!-- Nav tabs -->
+  <reports-navigation class="clearfix"></reports-navigation>
+  <!-- Tab panes -->
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="sessionHistory">
+      <form name="sessionHistoryForm" id="sessionHistoryForm" novalidate ng-submit="sessionHistoryCtrl.submitData()">
+        <div class="row">
+          <date-range range="sessionHistoryCtrl.params" options="sessionHistoryCtrl.options"></date-range>
+          <div class="col-sm-4">
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button class="btn btn-primary submit-margin-top" type="submit">Submit</button>
+              <a class="btn btn-default reset-reports" ng-click="sessionHistoryCtrl.resetData()">Reset</a>
+            </div>
+          </div>
+          <!--<div class="col-sm-3">
+            <div class="form-group">
+              <label>Type</label>
+              <input type="text" class="form-control" ng-model="productSummaryCtrl.request.type" required/>
+            </div>
+          </div>-->
+        </div>
+        <div class="btn-cont clearfix">
+        </div>
+      </form>
+      <div class="row">
+        <div class="col-sm-12">
+          <stacked-area-chart  graph-data="graphDataUsers" graph-options="graphOptionsUsers"></stacked-area-chart>
+          <stacked-area-chart  graph-data="graphDataPageViews" graph-options="graphOptionsPageViews"></stacked-area-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

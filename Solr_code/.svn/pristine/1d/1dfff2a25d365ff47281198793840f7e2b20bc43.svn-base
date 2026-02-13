@@ -1,0 +1,16 @@
+<html>
+    <head>
+    </head>
+    <body>	
+    </br>
+    
+	Hi, please click on the following link to reset the password
+	</br>
+	</br>
+      $link = $resetURL
+    </br>
+    </br>
+      Regards <br/> Admin Support
+      
+     </body>
+</html>

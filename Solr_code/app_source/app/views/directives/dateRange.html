@@ -1,0 +1,24 @@
+<div class="col-sm-2">
+  <div class="form-group">
+    <label>Start Date</label>
+    <input class="startdate date-picker-input" type="text" data-parsley-trigger="change" data-ng-date-model="range.startDateStr" data-ng-datepicker data-ng-date-options="options" placeholder="Start Date">
+  </div>
+</div>
+<div class="col-sm-2">
+  <div class="form-group">
+    <label>End Date</label>
+    <input class="enddate date-picker-input" type="text" data-parsley-trigger="change" data-ng-date-model="range.endDateStr" data-ng-datepicker data-ng-date-options="options" placeholder="End Date">
+  </div>
+</div>
+<div class="col-sm-2">
+  <div class="form-group">
+    <label>Frequency</label>
+    <select class="form-control frequency-form-control" ng-model="range.frequency" required data-parsley-validate-if-empty="true">
+      <option ng-show="dateDiff <= 1" value="HOURLY">Hourly</option>
+      <option ng-show="dateDiff > 1 && dateDiff <= 30" value="DAILY">Daily</option>
+      <option ng-show="dateDiff > 14 && dateDiff <= 210" value="WEEKLY">Weekly</option>
+      <option ng-show="dateDiff > 30 && dateDiff <= 600" value="MONTHLY">Monthly</option>
+      <option ng-show="dateDiff > 365" value="YEARLY">Yearly</option>
+    </select>
+  </div>
+</div>

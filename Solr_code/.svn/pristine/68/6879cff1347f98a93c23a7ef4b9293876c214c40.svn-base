@@ -1,0 +1,84 @@
+package com.taistech.rules.json.model;
+
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class Facets {
+
+	private String facetName;
+	
+	private String sort;
+	
+	private int noOfFacets=10;
+	
+	private boolean countRequired;
+	
+	private boolean multi = false;
+	
+	private boolean range = false;
+	
+	private List<String> intervals;
+
+	public String getFacetName() {
+		return facetName;
+	}
+
+	public void setFacetName(String facetName) {
+		this.facetName = facetName;
+	}
+
+	public String getSort() {
+		return sort;
+	}
+
+	public void setSort(String sort) {
+		this.sort = sort;
+	}
+
+	public int getNoOfFacets() {
+		return noOfFacets;
+	}
+
+	public void setNoOfFacets(int noOfFacets) {
+		this.noOfFacets = noOfFacets;
+	}
+
+	public boolean isCountRequired() {
+		return countRequired;
+	}
+
+	public void setCountRequired(boolean countRequired) {
+		this.countRequired = countRequired;
+	}
+
+	public boolean isMulti() {
+		return multi;
+	}
+
+	public void setMulti(boolean multi) {
+		this.multi = multi;
+	}
+
+	public boolean isRange() {
+		return range;
+	}
+
+	public void setRange(boolean range) {
+		this.range = range;
+	}
+
+	public List<String> getIntervals() {
+		return intervals;
+	}
+
+	public void setIntervals(List<String> intervals) {
+		this.intervals = intervals;
+	}
+
+
+	
+	
+}

@@ -1,0 +1,9 @@
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/net/model/TAISSearchXMLayoutMetadata.java
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/net/dao/TAISSearchXMDAOImpl.java
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/net/model/TAISSearchXMWidgets.java
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/net/model/TAISSearchXMLayouts.java
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/isolr/vo/ResponseVO.java
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/isolr/vo/ExceptionMessages.java
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/net/model/TAISSearchXMRules.java
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/isolr/admin/controller/v1/TAISSearchWBController.java
+/data/codebase/brightscoop/Solr/admin/src/main/java/com/taistech/net/dao/TAISSearchXMDAO.java

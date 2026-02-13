@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="col-md-6">
+    <div class="form-group">
+      <label >First Name</label>
+      <input type="text" class="form-control" placeholder="First Name" ng-model="profile.firstName" required>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-group">
+      <label >Last Name</label>
+      <input type="text" class="form-control" placeholder="Last Name" ng-model="profile.lastName" required>
+    </div>
+  </div>
+</div>
+<div class="form-group">
+  <label >Email Address</label>
+  <input type="email" class="form-control" placeholder="name@company.com" ng-model="profile.email" required>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="form-group">
+      <label>Role</label>
+      <select class="form-control" ng-model="profile.role">
+        <option value="">-- Select --</option>
+        <option ng-repeat="role in roles | filter: roleFilter " ng-value="role.roleName">{{role.roleName}}</option>
+      </select>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-group">
+      <label >Phone Number <em>(optional)</em></label>
+      <input type="text" class="form-control" placeholder="Eg: 728 992 2888" ng-model="profile.contactNumber" required>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="form-group">
+      <label >Password</label>
+      <input type="password" class="form-control" placeholder="Password" ng-model="profile.password" required id="passwordField">
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input type="password" class="form-control" placeholder="Confirm Password" ng-model="profile.confirmPassword" required data-parsley-equalto="#passwordField">
+    </div>
+  </div>
+</div>
+<br/>
+<div>
+  <button type="submit" class="btn btn-primary">Save</button>
+</div>
+<br/>

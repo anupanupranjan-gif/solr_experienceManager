@@ -1,0 +1,12 @@
+<html>
+    <head>
+    </head>
+    <body>	
+	Hey <b>$firstname $lastname!</b> <br/><br/> Congratulation your account has been created!!! <br/><br/>
+	
+	<br/><br/>
+      
+      Regards <br/> Admin Support
+      
+     </body>
+</html>

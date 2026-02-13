@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-US">
+	<head>
+		<title>Reporting</title>
+		<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		<link rel="stylesheet" href="assets/css/angular-chart.min.css">
+		<script src="assets/js/angular.min.js"></script>
+		<script src="assets/js/chart.min.js"></script>
+		<script src="assets/js/angular-chart.min.js"></script>
+		<script src="assets/js/reporting.js"></script>
+	</head>
+	
+	<body>
+		<div ng-app="reportingApp">
+			<div ng-controller="reportingController">
+				<div class="row">
+					<div class="col-md-12">
+						<button ng-hide="!lineGraphShow" ng-click="changeGraph();" class="btn btn-primary">Bar Graph</button>
+						<button ng-hide="lineGraphShow" ng-click="changeGraph();" class="btn btn-primary">Line Graph</button>
+					</div>
+				</div>
+				<div ng-show="lineGraphShow">
+					<canvas id="line" class="chart chart-line" chart-data="lineChartData"
+					  chart-labels="lineChartLabels" chart-legend="true" chart-series="lineChartSeries"
+					  chart-click="onClick" >
+					</canvas>
+				</div>
+				<div ng-show="!lineGraphShow">
+					<canvas id="bar" class="chart chart-bar"
+					  chart-data="barChartData" chart-series="barChartSeries" chart-labels="barChartLabels">
+					</canvas>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<button ng-hide="!pieGraph" ng-click="changeChart();" class="btn btn-primary">Doughnut Graph</button>
+						<button ng-hide="pieGraph" ng-click="changeChart();" class="btn btn-primary">Pie Chart</button>
+					</div>
+				</div>
+				<div ng-show="!pieGraph">
+					<canvas id="doughnut" class="chart chart-doughnut"
+					  chart-data="doughnutdata" chart-labels="doughnutLabels">
+					</canvas> 
+				</div>
+				<div ng-show="pieGraph">
+					<canvas id="pie" class="chart chart-pie"
+					  chart-data="pieChartData" chart-labels="pieChartLabels">
+					</canvas> 
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

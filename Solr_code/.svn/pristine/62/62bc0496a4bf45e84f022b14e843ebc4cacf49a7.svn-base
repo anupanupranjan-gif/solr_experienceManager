@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col-md-6">
+    <div class="form-group">
+      <label >First Name</label>
+      <input type="text" class="form-control" placeholder="First Name" required ng-model="profile.firstName">
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-group">
+      <label >Last Name</label>
+      <input type="text" class="form-control" placeholder="Last Name" required ng-model="profile.lastName">
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6" ng-show="settings.showRole">
+    <div class="form-group">
+      <label>Role</label>
+      <select class="form-control" ng-model="profile.roleId">
+        <option value="">-- Select --</option>
+        <option ng-repeat="role in roles | filter: roleFilter " ng-value="role.roleId" ng-selected="role.roleId == profile.roleId">{{role.roleName}}</option>
+      </select>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-group">
+      <label >Phone Number</label>
+      <input type="text" class="form-control" placeholder="Phone Number" ng-model="profile.contactNumber">
+    </div>
+  </div>
+</div>
+
+<div class="btn-cont">
+  <a href="{{settings.cancelLink}}" class="btn btn-default float-left" type="submit">Cancel</a>
+  <button class="btn btn-primary float-right" type="submit">Save</button>
+</div>

@@ -1,0 +1,71 @@
+<h2>Users</h2>
+<div class="row">
+  <div class="col-md-12">
+    <div class="title-filter-cont">
+
+      <div class="row">
+        <div class="col-md-9">
+          <label>Filter by:</label>
+          <input type="text" ng-model="usersCtrl.search.name" placeholder="Name" value="">
+          <input type="text" ng-model="usersCtrl.search.email" placeholder="E-Mail" value="">
+          <select class="selectpicker">
+            <option disabled></option>
+            <option>filter 1</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <a class="btn btn-primary new-user" href="#/users/create">Add New User</a>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <div class="panel text-center" ng-show="fetch">
+        <div class="panel-body">
+          Fetching Users for the current Organization.
+        </div>
+      </div>
+      <table class="table table-bordered" ng-hide="fetch">
+        <colgroup>
+          <col class="col-xs-3">
+          <col class="col-xs-2">
+          <col class="col-xs-1">
+          <col class="col-xs-2">
+          <col class="col-xs-2">
+          <col class="col-xs-2">
+        </colgroup>
+        <thead>
+        <tr>
+          <th>User Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Account ID</th>
+          <th>Created On</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr ng-repeat="user in filteredUsers = (users | filter : usersCtrl.search|orderBy : main.sortName:) ">
+          <td>{{user.name = (user.firstName+" "+user.lastName)}}</td>
+          <td>{{user.email}}</td>
+          <td>{{user.userRole.roleName}}</td>
+          <td>{{user.accountId}}</td>
+          <td>{{user.startDate | date : 'MM/dd/yyyy'}}</td>
+          <td><a ng-href="{{user.userId === profile.userId ? '#/profile' : '#/users/edit/'+user.userId}}">Edit</a> <span ng-if="user.userId !== profile.userId">| <a href="" ng-click="usersCtrl.deleteUser(user.userId)">Delete</a></span></td>
+        </tr>
+        <tr>
+          <td ng-show="filteredUsers.length ===0" colspan="5" class="text-center">
+            No users found matching the search criteria.
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <!--<ul class="pagination">-->
+        <!--<li class="active"><a href="#">1</a></li>-->
+        <!--<li><a href="#">2</a></li>-->
+        <!--<li><a href="#">3</a></li>-->
+        <!--<li><a href="#">4</a></li>-->
+        <!--<li><a href="#">5</a></li>-->
+      <!--</ul>-->
+    </div>
+  </div>
+</div>

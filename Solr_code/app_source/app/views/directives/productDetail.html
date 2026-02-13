@@ -1,0 +1,39 @@
+<div ng-show="productData.loading">
+  <h4><i class="fa fa-spinner fa-pulse"></i> Loading Data</h4>
+</div>
+<div ng-hide="productData.loading">
+  <table class="table table-bordered">
+    <colgroup>
+      <col class="col-xs-1">
+      <col class="col-xs-3">
+    </colgroup>
+    <thead>
+    <tr>
+      <th>Property Name</th>
+      <th>Value</th>
+    </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Product Id</td>
+        <td>{{productData.productId}}</td>
+      </tr>
+      <tr>
+        <td>Product Name</td>
+        <td>{{productData.productName}}</td>
+      </tr>
+      <tr>
+        <td>Total Quantity</td>
+        <td>{{productData.totalQuantity}}</td>
+      </tr>
+      <tr>
+        <td>Total Views</td>
+        <td>{{productData.totalViews}}</td>
+      </tr>
+      <tr>
+        <td>Total Sale</td>
+        <td><b>{{productData.totalSale}}</b></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

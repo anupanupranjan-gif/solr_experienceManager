@@ -1,0 +1,9 @@
+<ul class="nav nav-tabs" role="tablist">
+  <li role="presentation" ng-class="$root.locationPath === '/reports' ? 'active' : ''"><a href="#/reports" aria-controls="reports" >Reports</a></li>
+  <li role="presentation" ng-class="$root.locationPath === '/reports/revenue' ? 'active' : ''"><a href="#/reports/revenue" aria-controls="revenue" >Order Revenue</a></li>
+  <li role="presentation" ng-class="$root.locationPath === '/reports/sessionUsers' ? 'active' : ''"><a href="#/reports/sessionUsers" aria-controls="session" >Session Users</a></li>
+  <li role="presentation" ng-class="$root.locationPath === '/reports/sessionHistory' ? 'active' : ''"><a href="#/reports/sessionHistory" aria-controls="session" >Session History</a></li>
+  <li role="presentation" ng-class="$root.locationPath === '/reports/productSummary' ? 'active' : ''"><a href="#/reports/productSummary" aria-controls="summary" >Product Summary</a></li>
+  <li role="presentation" ng-class="$root.locationPath === '/reports/searchTerms' ? 'active' : ''"><a href="#/reports/searchTerms" aria-controls="report1" >Search Terms</a></li>
+  <li role="presentation" ng-class="$root.locationPath === '/reports/report/2' ? 'active' : ''"><a href="#/reports/report/2" aria-controls="report2" >Reports 2</a></li>
+</ul>

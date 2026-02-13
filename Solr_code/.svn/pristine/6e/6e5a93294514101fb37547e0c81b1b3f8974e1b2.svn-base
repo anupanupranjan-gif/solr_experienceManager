@@ -1,0 +1,63 @@
+<html>
+<head>
+<style>
+form div {
+    margin-bottom: 0.5em;
+}
+form div label, form div input {
+    display: block;
+    margin-bottom: 0.3em;
+}
+</style>
+<script src="assets/js/EXM.js"></script>
+</head>
+<body>
+<form action="#" method="post">
+<a onClick="getRules(); return false;" href="SolrEXM.html">ShowRules</a>
+   <div id="rules"></div> 
+	 <div>
+        <input  class="target" type="text" name="searchTerm" id="textBox" onkeyup="callTypeAhead()"/>              
+    </div>
+    <p>
+        <input type="submit" onclick="callAjax();" value="Send" />
+    </p>
+</form>
+</body>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+<script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.0/jquery.validate.min.js"></script>
+  <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+(function ($) {
+    $.fn.serializeFormJSON = function () {
+
+        var o = {};
+        var a = this.serializeArray();
+        $.each(a, function () {
+            if (o[this.name]) {
+                if (!o[this.name].push) {
+                    o[this.name] = [o[this.name]];
+                }
+                o[this.name].push(this.value || '');
+            } else {
+                o[this.name] = this.value || '';
+            }
+        });
+        return o;
+    };
+})(jQuery);
+
+$('form').submit(function (e) {
+    e.preventDefault();
+    var data = $(this).serializeFormJSON();
+    console.log(data);
+
+    /* Object
+        email: "value"
+        name: "value"
+        password: "value"
+     */
+});
+</script>
+
+</html>             

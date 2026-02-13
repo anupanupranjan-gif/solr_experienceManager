@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-US">
+	<head>
+		<title>Reporting</title>
+		<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		<link rel="stylesheet" href="assets/css/angular-chart.min.css">
+		<script src="assets/js/angular.min.js"></script>
+		<script src="assets/js/Chart.min.js"></script>
+		<script src="assets/js/angular-chart.min.js"></script>
+		<script src="assets/js/userReports.js"></script>
+	</head>
+	
+	<body>
+		<div ng-app="usersReportApp">
+			<div ng-controller="usersReportController">
+				<div class="container">
+					<div class="row">
+						<div>
+							<canvas id="doughnut" class="chart chart-doughnut"
+							  chart-data="doughnutdata" chart-labels="doughnutLabels" 
+							  chart-legend="true" chart-type="type" chart-series="doughnutSeries">
+							</canvas> 
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

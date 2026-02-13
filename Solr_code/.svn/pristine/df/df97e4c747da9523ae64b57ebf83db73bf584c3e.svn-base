@@ -1,0 +1,39 @@
+<div class="form-group">
+  <div class="row">
+    <div class="col-sm-3">
+      <select class="form-control" ng-model="conditionData.type" ng-change="setClauseType(conditionData.type)">
+        <option value="">Select Condition</option>
+        <option ng-repeat="option in availableConditions | filter : notSelected"  ng-value="option.value">{{option.label}}</option>
+      </select>
+    </div>
+    <div class="col-sm-9" ng-switch="conditionData.type">
+      <div ng-switch-when="gender">
+        <label class="radio-inline">
+          <input type="radio" name="inlineRadioOptions" id="inlineRadio5" checked value="option3"> All
+        </label>
+        <label class="radio-inline">
+          <input type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1"> Men
+        </label>
+        <label class="radio-inline">
+          <input type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2"> Women
+        </label>
+        <label class="radio-inline">
+          <input type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3"> Boys
+        </label>
+        <label class="radio-inline">
+          <input type="radio" name="inlineRadioOptions" id="inlineRadio4" value="option3"> Girls
+        </label>
+      </div>
+      <div class="row" ng-switch-when="age-group">
+        <div class="col-sm-6">
+          <input class="form-control" type="text" placeholder="From">
+        </div>
+        <div class="col-sm-6">
+          <input class="form-control" type="text">
+        </div>
+      </div>
+      <input type="text" class="form-control" ng-switch-when="region" placeholder="Region">
+      <input type="text" class="form-control" ng-switch-when="interests" placeholder="Interested In:">
+    </div>
+  </div>
+</div>

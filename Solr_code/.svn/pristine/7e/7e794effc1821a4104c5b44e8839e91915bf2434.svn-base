@@ -1,0 +1,46 @@
+package com.taistech.rules.json.model;
+
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class ResultsList {
+
+	private String recordsPerPage;
+	private String start;
+	private String sort;
+	private List<String> boostedRecordIDs;
+	private List<String> searchFieldList;
+	public String getRecordsPerPage() {
+		return recordsPerPage;
+	}
+	public void setRecordsPerPage(String recordsPerPage) {
+		this.recordsPerPage = recordsPerPage;
+	}
+	public String getStart() {
+		return start;
+	}
+	public void setStart(String start) {
+		this.start = start;
+	}
+	public String getSort() {
+		return sort;
+	}
+	public void setSort(String sort) {
+		this.sort = sort;
+	}
+	public List<String> getBoostedRecordIDs() {
+		return boostedRecordIDs;
+	}
+	public void setBoostedRecordIDs(List<String> boostedRecordIDs) {
+		this.boostedRecordIDs = boostedRecordIDs;
+	}
+	public List<String> getSearchFieldList() {
+		return searchFieldList;
+	}
+	public void setSearchFieldList(List<String> searchFieldList) {
+		this.searchFieldList = searchFieldList;
+	}
+
+}

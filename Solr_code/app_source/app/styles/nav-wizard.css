@@ -1,0 +1,63 @@
+.nav-pills.nav-wizard > li {
+  position: relative;
+  overflow: visible;
+  border-right: 15px solid #fff;
+  border-left: 15px solid #fff;
+}
+.nav-pills.nav-wizard > li:first-child {
+  border-left: 0;
+}
+.nav-pills.nav-wizard > li:first-child a {
+  border-radius: 2px 0 0 2px;
+}
+.nav-pills.nav-wizard > li:last-child {
+  border-right: 0;
+}
+.nav-pills.nav-wizard > li:last-child a {
+  border-radius: 0 2px 2px 0;
+}
+.nav-pills.nav-wizard > li a {
+  border-radius: 0;
+  background-color: #D5D5D5;
+}
+.nav-pills.nav-wizard > li .nav-arrow {
+  position: absolute;
+  top: 0px;
+  right: -20px;
+  width: 0px;
+  height: 0px;
+  border-style: solid;
+  border-width: 21px 0 20px 20px;
+  border-color: transparent transparent transparent #d5d5d5;
+  z-index: 9;
+}
+.nav-pills.nav-wizard > li .nav-wedge {
+  position: absolute;
+  top: 0px;
+  left: -20px;
+  width: 0px;
+  height: 0px;
+  border-style: solid;
+  border-width: 20px 0 21px 20px;
+  border-color: #D5D5D5 #D5D5D5 #D5D5D5 transparent;
+  z-index: 9;
+}
+.nav-pills.nav-wizard > li:hover .nav-arrow {
+  border-color: transparent transparent transparent #d5d5d5;
+}
+.nav-pills.nav-wizard > li:hover .nav-wedge {
+  border-color: #D5D5D5 #D5D5D5 #D5D5D5 transparent;
+}
+.nav-pills.nav-wizard > li:hover a {
+  background-color: #D5D5D5;
+  color: #fff;
+}
+.nav-pills.nav-wizard > li.active .nav-arrow {
+  border-color: transparent transparent transparent #FFA88F;
+}
+.nav-pills.nav-wizard > li.active .nav-wedge {
+  border-color: #FFA88F #FFA88F #FFA88F transparent;
+}
+.nav-pills.nav-wizard > li.active a {
+  background-color: #FFA88F;
+}

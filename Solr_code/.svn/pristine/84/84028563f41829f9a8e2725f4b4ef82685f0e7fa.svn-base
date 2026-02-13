@@ -1,0 +1,1 @@
+<<Apache cassandra instaaltion folder>>/bin/sstableloader -d <<hostname>> <<folder Full path for SStable to load >>

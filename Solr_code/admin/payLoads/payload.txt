@@ -1,0 +1,44 @@
+saveOrupdateRule
+{"ruleId":2,"accountId":123456,"folderId":"CategoryLandingPages","rule":"{\"ruleType\": \"Page\", \"configurations\": {\"layoutType\": \"global\", \"widgetList\": [{\"name\": \"FacetedNavigation\", \"facets\": [{\"facetName\": \"Category\"}], \"widgetName\": \"facetedNavWidget\", \"description\": \"this is faceted nav widget\"}, {\"name\": \"ImageWidget\", \"banner\": {\"imageURL\": \"abc.jpeg\", \"imageName\": \"HomePage Banner\"}, \"widgetName\": \"ImageWidget\", \"description\": \"this is banner widget\"}, {\"name\": \"ResultsWidget\", \"widgetName\": \"ResultsWidget\", \"description\": \"this is Resultslist widget\", \"resultsList\": {\"numberOfPages\": \"10\", \"recordsPerPage\": \"20\", \"boostedRecordIDs\": [\"ID:25037\", \"ID:25039\", \"ID:89828\"],\"sort\":\"startDate desc\"}}, {\"name\": \"RecommendationWidget\", \"widgetName\": \"RecommendationWidget\", \"description\":\"this is Recommendation widget\", \"recommendation\": { \"recordsPerPage\": \"3\", \"boostedRecordIDs\": [\"ID:25037\", \"ID:25039\", \"ID:89828\"],\"sort\":\"startDate desc\",\"filter\": \"madeInUsa:false\"}}]}}","createdBy":"Anup Ranjan","creationDate":"Mon Mar 14 16:02:37 GMT 2011","ruleTrigger":"All","ruleState":false,"ruleStartTime":"","ruleEndTime":"","rulePriority":"1"}
+
+saveOrupdateWidget
+{
+"widgetId":2,
+"accountId":123456,
+"widgetType":"ResultsList",
+"content":"{\"name\": \"ReusltsWidget\", \"widgetName\": \"ResultsWidget\", \"description\": \"this is Resultslist widget\", \"resultsList\": {\"numberOfPages\": \"10\", \"recordsPerPage\": \"20\"}}",
+"createdBy":"Anup",
+"creationDate":"Mon Mar 14 16:02:37 GMT 2011",
+"description":"this is Resultslist widget"
+}
+
+saveOrupdateLayout
+{
+"layoutId":"1",
+"accountId":123456,
+"appname":"test",
+"layoutName":"global","createdBy":"Anup",
+"creationDate":"Mon Mar 14 16:02:37 GMT 2011",
+"metadataId":""
+}
+
+getLayouts
+{
+"accountId":123456,
+"appname":"test"
+}
+
+getWidgets
+{
+"accountId":123456
+}
+
+getAllRules
+{
+"accountId":123456
+}
+
+getRule
+{
+"ruleId":1
+}

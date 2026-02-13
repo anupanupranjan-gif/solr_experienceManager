@@ -1,0 +1,69 @@
+<div>
+  <!-- Nav tabs -->
+  <reports-navigation></reports-navigation>
+  <!-- Tab panes -->
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane" id="reports">
+    </div>
+    <div role="tabpanel" class="tab-pane active" id="summary">
+      <form name="productForm" id="productForm" novalidate ng-submit="productSummaryCtrl.submitData()">
+        <div class="row">
+          <date-range range="productSummaryCtrl.params" options="productSummaryCtrl.options"></date-range>
+          <div class="col-sm-4">
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button class="btn btn-primary submit-margin-top" type="submit">Submit</button>
+                  <a class="btn btn-default reset-reports" ng-click="reportsCtrl.resetData()">Reset</a>
+            </div>
+          </div>
+          <!--<div class="col-sm-3">
+            <div class="form-group">
+              <label>Type</label>
+              <input type="text" class="form-control" ng-model="productSummaryCtrl.request.type" required/>
+            </div>
+          </div>-->
+        </div>
+        <div class="btn-cont clearfix"></div>
+      </form>
+      <div class="row">
+        <!--<div class="col-sm-12">
+          <canvas id="line" class="chart chart-bar" chart-data="productSummaryCtrl.chartData.Values"
+                  chart-labels="productSummaryCtrl.chartData.labels" chart-series='productSummaryCtrl.chartData.series' chart-legend="true" width="250">
+          </canvas>
+        </div>-->
+        <div class="col-sm-12">
+          <render-table table-data="productSummaryCtrl.tableData"></render-table>
+        </div>
+        <!--<div class="col-sm-12">
+          <div class="jumbotron custom-jumbotron">
+            <div class="row">
+              <div class="col-sm-3">
+                <ul>
+                  <li class="active"><a href="">Option 1</a></li>
+                  <li class=""><a href="">Option 2</a></li>
+                  <li class=""><a href="">Option 3</a></li>
+                  <li class=""><a href="">Option 4</a></li>
+                  <li class=""><a href="">Option 5</a></li>
+                  <li class=""><a href="">Option 6</a></li>
+                </ul>
+              </div>
+              <div class="col-sm-9">
+                <div class="panel panel-default">
+                  <div class="panel-body">
+                    <div id="opt1">
+                      <render-table table-data="productSummaryCtrl.tableData"></render-table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>-->
+      </div>
+    </div>
+    <div role="tabpanel" class="tab-pane" id="session">...</div>
+    <div role="tabpanel" class="tab-pane" id="revenue">...</div>
+    <div role="tabpanel" class="tab-pane" id="report1">...</div>
+    <div role="tabpanel" class="tab-pane" id="report2">...</div>
+  </div>
+</div>

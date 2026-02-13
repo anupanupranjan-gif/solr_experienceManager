@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-US">
+	<head>
+		<title>Profile</title>
+		<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="assets/js/angular.min.js"></script>
+		<script src="assets/js/profile.js"></script>
+	</head>
+	<body>
+		<div ng-app="profileApp">
+			<div ng-controller="profileController">
+				<header>
+					<div class="logoContainer">
+						<a href=""><img src="assets/images/logo.png"></a>
+						<div class="mainHeading">
+							<h1>Analyze the Future<h1>
+						</div>
+					</div>
+					<div class="pageHeader">
+						<div>
+							<div class="headerContent">
+								<span class="headerLeftContent" href="">Home</span>
+								<span class="headerLeftContent" href="">Reports</span>
+								<span class="headerRightContent" href="">Log In</span>
+								<span class="headerRightContent" href="">Sign Up</span>
+							</div>
+						</div>
+					</div>
+				</header>
+				<div class="profileBlock">
+					<div class="row">
+						<div class="col-sm-offset-1 col-sm-10 col-md-offset-1 col-md-10">
+							<ng-form name="profileForm">
+								<div>
+									<div class="col-sm-12 col-md-6">
+										<div class="form-group" ng-class="{ 'has-error': (profileForm.firstName.$touched &&  profileForm.firstName.$invalid)||(submitted && profileForm.firstName.$error.required)}">
+											<label>First name</label>
+											<div ng-hide="edit[0];">
+												<span class="profileValues">{{profile.first_name}}</span>
+												<a href="#" ng-click="edit(0);">
+												  <span class="glyphicon glyphicon-pencil"></span>
+												</a>
+											</div>
+											<div ng-show="edit[0]">
+												<input class="form-control" name="firstName" type="text" ng-model="profile.first_name" required/>
+											</div>
+											<div class="help-block" ng-if="(profileForm.firstName.$touched  && profileForm.firstName.$error.required) || (submitted && profileForm.firstName.$error.required)" >
+													<p ng-message="required" class="ng-scope">This field is required</p>
+											</div>
+										</div>
+										<div class="form-group" ng-class="{ 'has-error': (profileForm.lastName.$touched &&  profileForm.lastName.$invalid)||(submitted && profileForm.lastName.$error.required)}">
+											<label>Last name</label>
+											<div ng-hide="edit[1]">
+												<span class="profileValues">{{profile.last_name}}</span>
+												<a href="#" ng-click="edit(1);">
+												  <span class="glyphicon glyphicon-pencil"></span>
+												</a>
+											</div>
+											<div ng-show="edit[1]">
+												<input class="form-control" name="firstName" type="text" ng-model="profile.last_name" required/>
+											</div>
+											<div class="help-block" ng-if="(profileForm.lastName.$touched  && profileForm.lastName.$error.required) || (submitted && profileForm.lastName.$error.required)" >
+													<p ng-message="required" class="ng-scope">This field is required</p>
+											</div>
+										</div>
+										<div class="form-group" ng-class="{ 'has-error': (profileForm.eMail.$touched &&  profileForm.eMail.$invalid)||(submitted && profileForm.eMail.$error.required)}">
+											<label>Email</label>
+											<div ng-hide="edit[2]">
+												<span class="profileValues">{{profile.email}}</span>
+												<a href="#" ng-click="edit(2);">
+												  <span class="glyphicon glyphicon-pencil"></span>
+												</a>
+											</div>
+											<div ng-show="edit[2]">
+												<input class="form-control" name="eMail" type="email" ng-model="profile.email" required/>
+											</div>
+											<div class="help-block" ng-if="(profileForm.eMail.$touched  && profileForm.eMail.$error.required) || (submitted && profileForm.eMail.$error.required)" >
+												<p ng-message="required" class="ng-scope">This field is required</p>
+											</div>
+											<div class="help-block" ng-if="profileForm.eMail.$touched  && profileForm.eMail.$error.email">
+												<p ng-message="required" class="ng-scope">This email is invalid</p>
+											</div>
+										</div>
+										<div class="form-group" ng-class="{ 'has-error': (profileForm.userName.$touched &&  profileForm.userName.$invalid)||(submitted && profileForm.userName.$error.required)}">
+											<label>Username</label>
+											<div ng-hide="edit[3]">
+												<span class="profileValues">{{profile.username}}</span>
+												<a href="#" ng-click="edit(3);">
+												  <span class="glyphicon glyphicon-pencil"></span>
+												</a>
+											</div>
+											<div ng-show="edit[3]">
+												<input class="form-control" name="userName" type="text" ng-model="profile.userName" required/>
+											</div>
+											<div class="help-block" ng-if="(profileForm.userName.$touched  && profileForm.userName.$error.required) || (submitted && profileForm.userName.$error.required)" >
+													<p ng-message="required" class="ng-scope">This field is required</p>
+											</div>
+										</div>
+										<div class="form-group" ng-class="{ 'has-error': (profileForm.dateOfBirth.$touched &&  profileForm.dateOfBirth.$invalid)||(submitted && profileForm.dateOfBirth.$error.required)}">
+											<label>Date Of Birth</label>
+											<div ng-hide="edit[4]">
+												<span class="profileValues">{{profile.dateOfbirth}}</span>
+												<a href="#" ng-click="edit(4);">
+												  <span class="glyphicon glyphicon-pencil"></span>
+												</a>
+											</div>
+											<div ng-show="edit[4]">
+												<input class="form-control" name="dateOfbirth" type="date" ng-model="profile.dateOfbirth" required/>
+											</div>
+											<div class="help-block" ng-if="(profileForm.dateOfbirth.$touched  && profileForm.dateOfbirth.$error.required) || (submitted && profileForm.dateOfbirth.$error.required)" >
+													<p ng-message="required" class="ng-scope">This field is required</p>
+											</div>
+										</div>
+										<div class="form-group" ng-hide="">
+											<label>Phone Number</label>
+											<div ng-hide="edit[5]">
+												<span class="profileValues">{{profile.contact_number}}</span>
+												<a href="#" ng-click="edit(5);">
+												  <span class="glyphicon glyphicon-pencil"></span>
+												</a>
+											</div>
+											<div ng-show="edit[5]">
+												<input class="form-control" name="phoneNumber" type="text" ng-model="profile.phoneNumber"/>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div>
+									<div class="col-md-12">
+										<div class="btn-group">
+											<button class="btn btn-primary" ng-disabled="!(valuesEdited)" ng-click="saveProfile(profileForm.$valid); submitted=true">Save</button>
+											<button class="btn btn-default" ng-click="">Cancel</button>
+										</div>
+									</div>
+								</div>
+							</ng-form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

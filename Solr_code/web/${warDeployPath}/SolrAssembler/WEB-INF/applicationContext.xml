@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:task="http://www.springframework.org/schema/task"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:mvc="http://www.springframework.org/schema/mvc"
+	   xmlns:aop="http://www.springframework.org/schema/aop"
+	   xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:int="http://www.springframework.org/schema/integration"
+       xmlns:cache="http://www.springframework.org/schema/cache"
+       xmlns:int-ftp="http://www.springframework.org/schema/integration/ftp"
+       xmlns:util="http://www.springframework.org/schema/util"
+	   xsi:schemaLocation="http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd
+						   http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+						   http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd
+						   http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-3.0.xsd
+						   http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd
+						   http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-4.0.xsd
+						   http://www.springframework.org/schema/integration/ftp http://www.springframework.org/schema/integration/ftp/spring-integration-ftp.xsd
+						   http://www.springframework.org/schema/integration http://www.springframework.org/schema/integration/spring-integration.xsd
+						   http://www.springframework.org/schema/cache http://www.springframework.org/schema/cache/spring-cache-3.1.xsd
+						   http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd">
+
+	<mvc:annotation-driven />
+		
+	<context:component-scan base-package="com.taistech" />
+	<!-- Resolves views selected for rendering by @Controllers to .jsp resources in the /WEB-INF/views directory -->
+	<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+		<property name="prefix" value="/WEB-INF/views" />
+		<property name="suffix" value=".jsp" />
+	</bean>
+ 	<cache:annotation-driven /> 
+	<context:property-placeholder location="classpath:database.properties" order="1" ignore-unresolvable="true" />
+	<context:property-placeholder location="classpath:solrConfig.properties" order="2" ignore-unresolvable="true" />
+	
+	<bean id="cacheManager" class="org.springframework.cache.ehcache.EhCacheCacheManager">
+		<property name="cacheManager" ref="ehcache"/>
+	</bean>
+	<bean id="ehcache" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean">
+		<property name="configLocation" value="classpath:ehcache.xml"/>
+		<property name="shared" value="true"/>
+	</bean>
+	<!-- Database Configuration -->	
+	<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="com.mysql.jdbc.Driver" />
+		<property name="url" value="${database.url}" />
+		<property name="username" value="${database.user}" />
+		<property name="password" value="${database.password}" />
+	</bean>
+	<bean id="solrConfig" class="com.taistech.isolr.solr.config.SolrConfig">
+		<property name="hostName" value="${hostName}" />
+		<property name="portNumber" value="${portNumber}" />
+		<property name="applicationName" value="${applicationName}" />
+	</bean>
+	
+
+	<!-- <bean id="sessionFactory" class="org.springframework.orm.hibernate4.LocalSessionFactoryBean"> <property name="dataSource" ref="dataSource" /> <property name="configLocation" value="classpath:hibernate.cfg.xml" /> </bean> -->
+	
+	<bean class="org.springframework.orm.hibernate4.LocalSessionFactoryBean" id="sessionFactory">
+		<property name="dataSource" ref="dataSource"></property>
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">${hibernate.dialect}</prop>
+				<prop key="hibernate.show_sql">true</prop>
+				<prop key="hibernate.format_sql">true</prop>
+				<prop key="hibernate.use_sql_comments">true</prop>
+				<prop key="hibernate.hbm2ddl.auto">${hibernate.hbm2ddl.auto}</prop>
+				<prop key="hibernate.generate_statistics">${hibernate.generate_statistics}</prop>
+<!-- 				<prop key="hibernate.cache.region.factory_class">${hibernate.cache.region.factory_class}</prop>
+				<prop key="hibernate.cache.use_second_level_cache">${hibernate.cache.use_second_level_cache}</prop>
+				<prop key="hibernate.cache.use_query_cache">${hibernate.cache.use_query_cache}</prop>
+ -->				<prop key="hibernate.connection.CharSet">utf8</prop>
+				<prop key="hibernate.connection.characterEncoding">utf8</prop>
+				<prop key="hibernate.connection.useUnicode">true</prop>
+			</props>
+		</property>
+		<property name="packagesToScan">
+			<list>
+				<value>com.taistech.net.model</value>
+				<value>com.taistech.beacon</value>
+			</list>
+		</property>
+	</bean>
+	<!-- The transaction manager -->
+	<tx:annotation-driven proxy-target-class="true" />
+	<bean id="transactionManager" class="org.springframework.orm.hibernate4.HibernateTransactionManager">
+		<property name="sessionFactory" ref="sessionFactory" />
+	</bean>
+
+	<!-- USER DAO -->
+	<bean id="rulesDAOImpl" class="com.taistech.net.dao.RulesDAOImpl"/>
+	
+	<bean id="handlerFactory" class="com.taistech.isolr.v1.assembler.SolrHandlerFactory" scope="singleton"/>
+	
+	<bean id="WidgetHandler_facetedNavWidget" class="com.taistech.rules.handlers.FacetHandler" scope="prototype">
+		<property name="hierarchical">
+			<list>
+				<value>categoryData</value>
+			</list>
+		</property>	
+	</bean>
+		
+	<bean id="WidgetHandler_ImageWidget" class="com.taistech.rules.handlers.DefaultHandler" scope="prototype"/>
+	
+	<bean id="WidgetHandler_ResultsWidget" class="com.taistech.rules.handlers.ResultsListHandler" scope="prototype"/>
+	
+	<bean id="WidgetHandler_RecommendationWidget" class="com.taistech.rules.handlers.RecommendationHandler" scope="prototype"/>
+	
+	<bean id="WidgetHandler_TypeAheadWidget" class="com.taistech.rules.handlers.TypeAheadHandler" scope="prototype"/>
+	
+	<bean id="WidgetHandler_BreadCrumbWidget" class="com.taistech.rules.handlers.BreadCrumbHandler" scope="prototype"/>
+	
+	<bean id="resultsListConfig" class="com.taistech.rules.handlers.config.ResultsListConfig" scope="singleton">
+	
+		<property name="searchCollectionMap">
+		<map>
+			<entry key="All" value="ID,activity,adminDisplayName,asSeenIn,auxiliaryMedia,averageCustomerRating,BCCQuantitySold,Category,brands,catAge,childSKUs,briefDescriptionDefault,descriptionDefault,keywordsDefault,longDescriptionDefault,productTipsDefault,usageInstructionsDefault,disallowAsRecommendation,discountable,displayNameDefault,displayableSkuAttributes,emailAFriendEnabled,endDate,fixedRelatedProducts,fixedUpsellProducts,fullImage,itemAcl,madeInUsa,manufacturer,new,nonreturnable,nonShippableCountries,onlineOnly,parentCategoriesForCatalog,petTypes,preorderable,preorderEndDate,productFeatures,features,promotionalMessage,relatedArticles,relatedProductGroup,relatedMediaContent,shippableCountries,sizeChartText,sizeChartPath,startDate,template,thumbnailImage,translations,upsellProductGroup,useInventoryForPreorder,videoSource,videoText,videoUrl,warranty,price"/>
+			<entry key="searchInterface1" value="Category,petTypes,descriptionDefault" />
+			<entry key="searchInterface2"  value="adminDisplayName,brands,briefDescriptionDefault,keywordsDefault,longDescriptionDefault" />
+		</map>
+	</property>
+	<property name="fieldList">
+			<list>
+				<value>ID</value>
+				<value>brands</value>
+				<value>activity</value>
+				<value>onlineOnly</value>
+				<value>displayNameDefault</value>
+				<value>childSKUs</value>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="recommendationConfig" class="com.taistech.rules.handlers.config.RecommendationConfig" scope="singleton">
+	
+	<property name="fieldList">
+			<list>
+				<value>ID</value>
+				<value>brands</value>
+				<value>activity</value>
+				<value>onlineOnly</value>
+				<value>displayNameDefault</value>
+				<value>childSKUs</value>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="typeAheadConfig" class="com.taistech.rules.handlers.config.TypeAheadConfig" scope="singleton">
+	
+	<property name="fieldList">
+			<list>
+				<value>ID</value>
+				<value>brands</value>
+				<value>activity</value>
+				<value>onlineOnly</value>
+				<value>displayNameDefault</value>
+				<value>childSKUs</value>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="solrGlobalParameter" class="com.taistech.isolr.solr.query.AppSolrQuery" scope="singleton">
+	<property name="globalPramMap">
+		<map>
+			<entry key="globalFilter" value="madeInUsa:false"/>
+			<entry key="solrParserType" value="dismax" />
+		</map>
+	</property>
+	</bean>
+</beans>

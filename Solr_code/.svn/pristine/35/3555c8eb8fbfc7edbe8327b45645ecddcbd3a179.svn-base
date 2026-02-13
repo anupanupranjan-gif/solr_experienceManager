@@ -1,0 +1,109 @@
+<!--<h2>Account Settings</h2>-->
+<form novalidate id="settingsForm" ng-submit="settingsCtrl.saveSettings()">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="panel panel-default custom-panel">
+            <div class="panel-heading">Default Settings</div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label>Colors</label>
+                <input type="text" class="form-control" placeholder="Colors" ng-model="settingsCtrl.params.colors" required>
+              </div>
+              <div class="form-group">
+                <label>Brands</label>
+                <input type="text" class="form-control" placeholder="Brands" ng-model="settingsCtrl.params.brands" required>
+              </div>
+              <div class="form-group">
+                <label>Categories</label>
+                <input type="text" class="form-control" placeholder="Categories" ng-model="settingsCtrl.params.categories" required>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="panel panel-default custom-panel">
+            <div class="panel-heading">Notification Settings</div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label>Would you like to be notified for cart changes?</label>
+
+                <div>
+                  <label class="radio-inline">
+                    <input type="radio" name="cartNotifications" id="inlineRadio1" ng-model="settingsCtrl.params.cartNotify" ng-value="1"> Yes
+                  </label>
+                  <label class="radio-inline">
+                    <input type="radio" name="cartNotifications" id="inlineRadio2" ng-model="settingsCtrl.params.cartNotify" ng-value="0"> No
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Would you like to be notified for stock changes?</label>
+
+                <div>
+                  <label class="radio-inline">
+                    <input type="radio" name="stockNotifications" id="inlineRadio3" ng-model="settingsCtrl.params.stockNotif" ng-value="1"> Yes
+                  </label>
+                  <label class="radio-inline">
+                    <input type="radio" name="stockNotifications" id="inlineRadio4" ng-model="settingsCtrl.params.stockNotif" ng-value="0"> No
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Would you like to be notified for price changes?</label>
+
+                <div>
+                  <label class="radio-inline">
+                    <input type="radio" name="priceNotifications" id="inlineRadio5" ng-model="settingsCtrl.params.priceNotif" ng-value="1"> Yes
+                  </label>
+                  <label class="radio-inline">
+                    <input type="radio" name="priceNotifications" id="inlineRadio6" ng-model="settingsCtrl.params.priceNotif" ng-value="0"> No
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel panel-default custom-panel">
+        <div class="panel-heading">Widget Settings</div>
+        <div class="panel-body">
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <colgroup>
+                <col class="col-xs-3">
+                <col class="col-xs-3">
+                <col class="col-xs-1">
+              </colgroup>
+              <thead>
+              <tr>
+                <th>Widget Type</th>
+                <th>Widget Description</th>
+                <th>Availability</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr ng-repeat="widget in settingsCtrl.allWidgets">
+                <td>{{widget.name}}</td>
+                <td>{{widget.description}}</td>
+                <td><input type="checkbox" ng-model="settingsCtrl.widgetTypes[widget.widgetTypeId]"></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-8">
+      <div class="btn-cont">
+        <a href="#/dashboard" class="btn btn-default float-left" type="submit">Cancel</a>
+        <button class="btn btn-primary float-right" type="submit">Save</button>
+      </div>
+    </div>
+    <div class="col-md-4"></div>
+  </div>
+</form>

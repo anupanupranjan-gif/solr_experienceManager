@@ -1,0 +1,65 @@
+<div>
+  <!-- Nav tabs -->
+  <reports-navigation></reports-navigation>
+  <!-- Tab panes -->
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="reports">
+      <div class="row">
+        <div class="col-md-4 col-md-offset-4 text-center">
+          <form>
+            <div class="form-group">
+              <label>Select a Report Type</label>
+              <select class="form-control selectpicker" ng-model="reportsCtrl.params.table" ng-change="reportsCtrl.switchTable(reportsCtrl.params.table)">
+                <option selected value="">Select a report</option>
+                <optgroup label="Revenues">
+                  <option value="RevenueByProduct">Revenue By Products</option>
+                  <option value="RevenueByCategory">Revenue By Category</option>
+                  <option value="RevenueByBrand">Revenue By Brands</option>
+                  <option value="RevenueByGender">Revenue By Gender</option>
+                  <option value="RevenueByRegion">Revenue By Region</option>
+                  <option value="RevenueBySource">Revenue By Source</option>
+                  <option value="RevenueByDevice">Revenue By Device</option>
+                </optgroup>
+                <optgroup label="Top XXXX Reports">
+                  <option value="ReturnProducts">Top Return Products Report</option>
+                  <option value="TopSearchBrands">Top Search Brands Report</option>
+                </optgroup>
+              </select>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <form name="sessionHistoryForm" id="sessionHistoryForm" novalidate ng-submit="reportsCtrl.fetchTableData()">
+            <div class="btn-cont clearfix"></div>
+            <div class="row">
+              <date-range range="reportsCtrl.params" options="reportsCtrl.options"></date-range>
+              <div class="col-sm-4">
+                <div class="form-group">
+                  <label>&nbsp;</label>
+                  <button class="btn btn-primary submit-margin-top" type="submit">Submit</button>
+                  <a class="btn btn-default reset-reports" ng-click="reportsCtrl.resetData()">Reset</a>
+                </div>
+              </div>
+            </div>
+            <div class="btn-cont clearfix"></div>
+          </form>
+          <div class="row">
+            <div class="col-sm-12">
+              <bar-graph graph-data="reportsCtrl.reportsData" graph-options="reportsCtrl.barGraphOptions"></bar-graph>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <render-table table-data="reportsCtrl.tableData"></render-table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div role="tabpanel" class="tab-pane" id="revenue">...</div>
+    <div role="tabpanel" class="tab-pane" id="session">...</div>
+    <div role="tabpanel" class="tab-pane" id="summary">...</div>
+    <div role="tabpanel" class="tab-pane" id="report1">...</div>
+    <div role="tabpanel" class="tab-pane" id="report2">...</div>
+  </div>
+</div>

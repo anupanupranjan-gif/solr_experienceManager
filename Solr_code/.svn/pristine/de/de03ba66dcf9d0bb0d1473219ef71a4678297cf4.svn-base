@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<title>Login</title>
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+	<script src="assets/js/angular.min.js"></script>
+	<script src="assets/js/login.js"></script>
+<script src="assets/js/owl.carousel.min.js"></script>
+<script>
+var title = document.title;
+
+	var dataCollect = {"name":"Order","orderId":title,"productId":"p687654"};
+  	</script>
+</head>
+
+<body>
+<script>
+dataCollect.test1="adding1";
+</script>
+	<div ng-app="analyticApp">
+		<div ng-controller="analyticController">
+			<header>
+				<div class="logoContainer">
+					<a href=""><img src="http://localhost:8000/logo.png"></a>
+					<div class="mainHeading">
+						<h1>Analyze the Future<h1>
+					</div>
+				</div>
+				<div class="pageHeader">
+					<div>
+						<div class="headerContent">
+							<span class="headerLeftContent" href="">Home</span>
+							<span class="headerLeftContent" href="">Reports</span>
+							<span class="headerRightContent" href="">Log In</span>
+							<span class="headerRightContent" href="">Sign Up</span>
+						</div>
+					</div>
+				</div>
+			</header>
+			<div class="container">
+				<div class="row">
+					<div class="logInBox">
+						<ng-form name="myForm">
+							<div class="btn-group">
+								<button class="btn btn-primary" onclick="pushAddData();">Push Additional Data</button>
+							</div>
+							<br><br>Top Seller data-widget-param is mandatory attribute.
+							<div id="TopSellerQtyContainer" class="owl-carousel idareSlot" data-widget-param='{"productId":"1234", "testattr":"234"}'>     
+							</div>
+							<br><br>Bought Together
+							<div id="BoughtTogetherContainer" class="owl-carousel idareSlot" data-widget-param='{"productId":"1234"}'>     
+							</div>
+							<div id="productReferred" class="productReferred">
+							</div>
+														
+						</ng-form>
+					</div>
+				</div>
+			</div>
+	</div>
+
+</body>
+
+	<script  src="assets/js/idare_frame.js" onLoad="onLoadLogging('123456');"></script>
+	<script>
+	
+	
+	function pushAddData () {
+	dataCollect.view="adding";
+	dataCollect.test1="adding1";
+	dataCollect.order={"ordertotal":"$567.22","qty":"12", "shipto":"Firstname","shipaddr":"addr1 addr 2"};
+	dataCollect.order.city="Dallas";
+	pushAdditionalData();
+	}
+	
+
+	</script>
+</html>
+

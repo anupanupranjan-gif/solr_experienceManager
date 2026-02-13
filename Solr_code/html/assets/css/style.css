@@ -1,0 +1,43 @@
+@import url("bootstrap.min.css");
+
+.mainHeading{
+	float:right;
+	color:#808080;
+}
+.logoContainer{
+	padding:10px 20px;
+}
+.pageHeader{
+	background-color: #3071a9;
+	border-color: #285e8e;
+	padding:0px 30px;
+	height:50px;
+}
+.pageHeader .headerContent{
+	list-style-type: none;
+}
+.pageHeader span{
+	font-weight:700;
+	padding:15px 20px 15px 0px;
+	color:#FFF;
+}
+.headerRightContent{
+	float:right;
+}
+.headerLeftContent{
+	float:left;
+}
+.logInBox, .changePasswordSection, .forgotPasswordSection{
+	width:50%;
+	margin:0 auto;
+	margin-top:200px;
+}
+.has-error .form-control{
+	border:red 1px solid;
+}	
+.registrationBlock, .profileBlock{
+	margin-top:100px;
+}
+.profileValues{
+	font-size:18px;
+}
